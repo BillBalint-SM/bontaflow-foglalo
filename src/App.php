@@ -437,8 +437,8 @@ final class App
         $steps = '';
         $labels = $this->t['steps'];
         if ($this->holdMinutes() !== null) array_splice($labels, 2, 0, [$this->t['s3_step']]);
-        // The title says which page this is and, after a post, how it went (the first sentence of the notice).
-        $result = $notice !== null && preg_match('/^.*?[.!?](?=\s|$)|^.+$/su', $notice, $first) ? $first[0] : null;
+        // The title says which page this is (a dot after a digit is a date or number, not a sentence end) and, after a post, how it went (the first sentence of the notice).
+        $result = $notice !== null && preg_match('/^.*?(?<!\d)[.!?](?=\s|$)|^.+$/su', $notice, $first) ? $first[0] : null;
         $title = implode(' – ', array_filter([$result, $name ?? ($step > 0 ? $labels[$step - 1] : null), $this->t['title'] . ' – ' . $c['service_name'][$this->lang]]));
         if ($step > 0) {
             foreach ($labels as $i => $label) {
@@ -447,7 +447,7 @@ final class App
             }
             $steps = '<ol class="steps" aria-label="' . $this->h($this->t['step_label']) . '">' . $steps . '</ol>';
         }
-        $message = ($notice === null ? '' : '<p class="notice"' . ($alert ? ' id="form-error"' : '') . ' role="' . ($alert ? 'alert' : 'status') . '">' . $this->h($notice) . '</p>')
+        $message = ($notice === null ? '' : '<p class="notice"' . ($alert && ($here['a'] ?? '') === 'details' ? ' id="form-error"' : '') . ' role="' . ($alert ? 'alert' : 'status') . '">' . $this->h($notice) . '</p>')
             . (Demo::on($c) ? '<p class="notice" role="note">' . $this->h($this->t['s10a_notice']) . '</p>' : '');
         return '<!DOCTYPE html><html lang="' . $this->lang . '"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width, initial-scale=1">'
