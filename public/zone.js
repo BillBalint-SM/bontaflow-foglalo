@@ -1,6 +1,10 @@
-// Adds the browser's time zone to the address once, so the server can show the visitor's own time too.
-// Optional: without this script, or with an unknown zone, the pages work as before.
+// Adds the browser's time zone to the address once, so the server can show the visitor's own time too, and keeps a
+// focused time on screen. Optional: without this script, or with an unknown zone, the pages work as before.
 (function () {
+  // Keyboard focus in the swiped day row (narrow screens): the browser leaves a focused time outside the screen, so bring it in.
+  document.addEventListener('focusin', function (e) {
+    if (e.target.classList && e.target.classList.contains('slot')) e.target.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  });
   var s = document.currentScript;
   if (!s || !s.dataset.ask) return;
   var zone;
