@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invented//Fixture//EN
+BEGIN:VEVENT
+UID:folded@fixture
+SUMMARY:A long invented title that is folded
+  over two lines
+DTSTART;TZID=Europe/Bud
+ apest:20261113T1
+ 00000
+DTEND;TZID=Europe/Budapest:20261113T110000
+END:VEVENT
+END:VCALENDAR

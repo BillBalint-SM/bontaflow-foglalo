@@ -1,0 +1,7 @@
+config.json
+*.json.lock
+*.tmp
+/data/
+foglalo.key
+foglalo-limits.json*
+dist/
