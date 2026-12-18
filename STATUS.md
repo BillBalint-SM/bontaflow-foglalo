@@ -5,6 +5,8 @@ Tickets, sub-issues of #1 in dependency order: S1 #2, S2 #3, S4a #4, S3 #5, S4b 
 
 **Live:** public demo at https://foglalo-demo.bontaflow.hu/ since 2026-12-18 (HTTPS). Live check 2026-12-18: English and Hungarian week pages on desktop, and on a 390 px wide headless browser without sideways scroll; the demo notice on the week, details and booking pages; one booking with invented details went through; no mail is configured. The daily reset was seen on 2026-12-19 after midnight (the test booking gone, the invented rows back). Not yet seen live: the notice on the move, cancel and privacy pages, a booking at phone width, a real phone. Plain `http://` redirects to HTTPS (301).
 
+**Product page (#5):** live on the BontaFlow site since 2026-12-18 at https://bontaflow.hu/foglalo/ (English https://bontaflow.hu/en/foglalo/) and as a card on the Termékeim page, site release `overlay-20261218-221902-0000000` (business PR #614). Live check 2026-12-18 in Chrome: Hungarian and English page headings, 0 broken images, no sideways scroll, demo and repository links, one screenshot set per language; the Termékeim card links to the page in both languages. The page links the demo and this repository; there is no download link, because no release asset is published yet. Screenshots were taken from the demo with one booking with invented details (2026-12-29 09:00). #5 was closed by the owner on 2026-12-19 without a download link.
+
 | Request | State | Evidence | Missing |
 | --- | --- | --- | --- |
 | Own repository | done, public under MIT | this repository | — |
