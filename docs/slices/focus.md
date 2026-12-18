@@ -31,7 +31,7 @@ works whether or not the visitor's zone is asked for. Known limit: without JavaS
 Every focused time was fully inside the viewport horizontally (left >= 0, right <= viewport width). Not run: a real phone,
 Firefox or Safari, 200 % zoom as such (the widths stand in for it).
 
-## Two follow-ups from the screen-reader work (#40)
+## Two follow-ups from the screen-reader work
 
 - `id="form-error"` goes only to the notice of the details form (`App::page` checks `$here['a'] === 'details'`); the 429 page and
   other alerts have none (they are not tied to a field).
